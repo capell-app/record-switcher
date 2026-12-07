@@ -12,7 +12,9 @@
 @endphp
 
 <div>
-    <span>{{ $label }}</span>
+    @if (filled($label))
+        <span>{{ $label }}</span>
+    @endif
     @if ($hasAlternatives)
         <div
             x-ignore

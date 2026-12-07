@@ -10,7 +10,7 @@ Save before you switch, because the menu doesn't save the item you're leaving. O
 
 ## What it does
 
-Record Switcher lets you open another record of the same type without returning to its list page. It works on supported admin edit pages and keeps the current record title visible above a Switch record control. The control is hidden when no accessible alternatives exist.
+Record Switcher lets you open another record of the same type without returning to its list page. It works on the edit page of every record type that has a title, including your site's own record types, with no setup. Record types nested inside another record don't show it. The Switch record control sits just under the record title. The control is hidden when no accessible alternatives exist.
 
 ## Switch records
 

@@ -44,6 +44,9 @@
             "checkClass": "Capell\\RecordSwitcher\\Health\\RecordSwitcherHealthCheck"
         }
     ],
+    "uninstall": {
+        "dataBehaviour": "keeps"
+    },
     "database": {
         "migrations": true,
         "settings": false,
