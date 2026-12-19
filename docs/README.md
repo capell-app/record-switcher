@@ -11,8 +11,7 @@ Start at the [package README](../README.md) when deciding whether to install thi
 
 ## Related Packages
 
-| Package                                                     | Why it matters                                               |
-| ----------------------------------------------------------- | ------------------------------------------------------------ |
-| [Layout Builder](../../layout-builder/docs/overview.md)     | Common edit-page workflow where fast record switching helps. |
-| [Navigation](../../navigation/docs/overview.md)             | Common edit-page workflow where fast record switching helps. |
-| [Content Sections](../../content-sections/docs/overview.md) | Common edit-page workflow where fast record switching helps. |
+| Package                                                 | Why it matters                                               |
+| ------------------------------------------------------- | ------------------------------------------------------------ |
+| [Layout Builder](../../layout-builder/docs/overview.md) | Common edit-page workflow where fast record switching helps. |
+| [Navigation](../../navigation/docs/overview.md)         | Common edit-page workflow where fast record switching helps. |
