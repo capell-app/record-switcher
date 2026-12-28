@@ -1,6 +1,6 @@
 [
     {
-        "claim": "Type a few letters in the Switch record menu under the title of a page edit screen to jump to another page.",
+        "claim": "Select the small arrow beside the name on a page edit screen and type a few letters to jump to another page.",
         "evidence": [
             "src/Filament/RecordSwitcherHeadingExtender.php",
             "resources/views/components/record-switcher.blade.php",
@@ -60,7 +60,7 @@
         "evidence": ["resources/js/record-switcher.js"]
     },
     {
-        "claim": "Once you save, the title above the menu updates to the new name.",
+        "claim": "Once you save, the title beside the arrow updates to the new name.",
         "evidence": [
             "src/Filament/RecordSwitcherHeadingExtender.php",
             "src/Livewire/RecordSwitcher.php",

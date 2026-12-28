@@ -43,7 +43,7 @@ it('opens Page navigation and searches ranked names ancestors and public paths t
         'pageClass' => EditPage::class,
         'recordKey' => (string) $current->getRouteKey(),
         'label' => 'Current',
-    ])->assertSee('Current')->assertSee('Switch record')->call('getOptions');
+    ])->assertSee('Current')->assertSee('Go to another')->call('getOptions');
 
     $options = [];
     $component->assertReturned(function (array $returned) use (&$options): bool {
@@ -79,7 +79,7 @@ it('opens non-Page navigation and applies permissions before the component limit
         'recordKey' => RecordSwitcherFixtures::routeKey($current),
         'label' => 'Current',
         'limitResults' => 1,
-    ])->assertSee('Switch record')->call('getOptions');
+    ])->assertSee('Go to another')->call('getOptions');
 
     $options = [];
     $component->assertReturned(function (array $returned) use (&$options): bool {
@@ -144,7 +144,7 @@ it('hides unavailable and opted-out resources even when their endpoints are call
         'pageClass' => RecordSwitcherDisabledEditPage::class,
         'recordKey' => RecordSwitcherFixtures::routeKey($current),
         'label' => 'Current',
-    ])->assertSee('Current')->assertDontSee('Switch record')
+    ])->assertSee('Current')->assertDontSee('Go to another')
         ->call('getOptions')->assertReturned([])
         ->call('getEditUrl', RecordSwitcherFixtures::routeKey($other))->assertReturned(null);
 })->with([RecordSwitcherUnavailableResource::class, RecordSwitcherDisabledResource::class]);
@@ -157,10 +157,10 @@ it('handles no alternatives empty searches and wires loading and failure feedbac
         'pageClass' => RecordSwitcherDisabledEditPage::class,
         'recordKey' => RecordSwitcherFixtures::routeKey($current),
         'label' => 'Current',
-    ])->assertDontSee('Switch record')->call('getOptions')->assertReturned([]);
+    ])->assertDontSee('Go to another')->call('getOptions')->assertReturned([]);
 
     RecordSwitcherTestRecord::query()->create(['name' => 'Alternative', 'code' => 'other']);
-    $component->call('$refresh')->assertSee('Switch record')
+    $component->call('$refresh')->assertSee('Go to another')
         ->assertSee('loadingMessage:', escape: false)
         ->assertSee('noSearchResultsMessage:', escape: false)
         ->assertSee('errorMessage:', escape: false)

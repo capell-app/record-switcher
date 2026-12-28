@@ -251,11 +251,11 @@ it('hides the control when there are no alternatives and honours resource opt-ou
         'recordKey' => RecordSwitcherFixtures::routeKey($current),
         'label' => 'Current',
     ]);
-    $component->assertSee('Current')->assertDontSee('Switch record')
+    $component->assertSee('Current')->assertDontSee('Go to another')
         ->dispatch('record-switcher:refresh', label: '<b>Updated title</b>')
         ->assertSee('Updated title')->assertDontSee('<b>Updated title</b>', escape: false);
     RecordSwitcherTestRecord::query()->create(['name' => 'Alternative', 'code' => 'other']);
-    $component->call('$refresh')->assertSee('Switch record');
+    $component->call('$refresh')->assertSee('Go to another');
 
     expect(BuildRecordSwitcherOptionsAction::run(RecordSwitcherDisabledResource::class, RecordSwitcherFixtures::routeKey($current)))->toBe([]);
 });

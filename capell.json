@@ -7,7 +7,7 @@
     "capellApiVersion": "^1.0",
     "version": "1.0.0",
     "launchStatus": "shipped",
-    "description": "A Switch record menu under the title of Capell admin edit screens for pages, layouts, sites, sections, widgets and menus.",
+    "description": "A small arrow beside the title of Capell admin edit screens that opens another record, for pages, layouts, sites, sections, widgets and menus.",
     "product": {
         "group": "Capell Essentials",
         "tier": "free",
@@ -124,7 +124,7 @@
     },
     "marketplace": {
         "summary": "Search for another page, layout, site or menu from the edit screen you are on and jump straight to it, without going back to the list.",
-        "description": "Add a searchable Switch record menu to Capell admin edit screens for pages, layouts, sites, sections, widgets and menus. Page results are grouped by related pages, this site and other sites, and show each page's site and address. Only records the person can edit appear.",
+        "description": "Add a searchable menu of other records beside the title of Capell admin edit screens for pages, layouts, sites, sections, widgets and menus. Page results are grouped by related pages, this site and other sites, and show each page's site and address. Only records the person can edit appear.",
         "problem": "I have to go back to the page tree between each page I edit.",
         "outcome": "Editors jump to the next page from the edit screen with a search.",
         "faq": [

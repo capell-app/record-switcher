@@ -10,6 +10,7 @@ use Capell\RecordSwitcher\Actions\ToggleRecordSwitcherPinAction;
 use Capell\RecordSwitcher\Models\RecordSwitcherEntry;
 use Filament\Resources\Resource;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\On;
@@ -46,6 +47,7 @@ final class RecordSwitcher extends Component
             'label' => $this->label,
             'hasAlternatives' => BuildRecordSwitcherOptionsAction::run($this->resourceClass, $this->recordKey, limitResults: 1) !== [],
             'limit_results' => $this->limitResults,
+            'switchLabel' => __('capell-record-switcher::switcher.switch_record', ['record' => Str::lcfirst($this->resourceClass::getModelLabel())]),
             'value' => $this->recordKey,
         ]);
     }

@@ -64,6 +64,11 @@ export default function selectChangerComponent({
                 },
             })
 
+            // Only an arrow is drawn, so its name is a hint, and said by screen readers.
+            const arrow = this.select.containerOuter?.element
+            arrow?.setAttribute?.('aria-label', label)
+            this.select.containerInner?.element?.setAttribute?.('title', label)
+
             this.refreshPlaceholder()
 
             this._handlers.showDropdown = async () => {

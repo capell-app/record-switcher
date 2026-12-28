@@ -15,8 +15,9 @@ use Override;
 use ReflectionMethod;
 
 /**
- * Puts the Switch record menu on edit pages. Capell's own edit pages show it inside their title; every other edit
- * page in the panel, including an application's own resources, shows it directly under the title.
+ * Puts a small arrow beside the title of edit pages, which opens a menu of other records. Capell's own edit pages
+ * have it inside their title; every other edit page in the panel, including an application's own resources, has it
+ * directly after the title.
  */
 final class RecordSwitcherHeadingExtender implements EditRecordAfterHeadingExtender
 {
@@ -50,8 +51,9 @@ final class RecordSwitcherHeadingExtender implements EditRecordAfterHeadingExten
     #[Override]
     public function afterHeading(EditRecord $page): Htmlable
     {
-        // The page already shows its own title, so the switcher adds only the menu.
-        return $this->switcher($page, '');
+        // The page already shows its own title, so the switcher adds only the menu, on the title's line.
+        return new HtmlString($this->switcher($page, '')->toHtml()
+            . '<style>.fi-header-heading:has(+ [data-record-switcher]) { display: inline-block; vertical-align: middle } .fi-header-heading + [data-record-switcher] { display: inline-flex !important; vertical-align: middle }</style>');
     }
 
     #[Override]

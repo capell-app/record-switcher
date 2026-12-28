@@ -134,7 +134,7 @@ function harness(
         unpinLabel: 'Unpin :record',
         pinnedMessage: ':record pinned.',
         unpinnedMessage: ':record unpinned.',
-        label: 'Switch record',
+        label: 'Go to another page',
         state: '',
         optionsLimit: 10,
         hasDynamicSearchResults: true,
@@ -314,7 +314,7 @@ test('refresh events reset visible choices and are detached during teardown', as
     assert.equal(component.select.rows[0].label, 'Related')
     wire.dispatchEvent(new Event('record-switcher:refresh'))
     assert.equal(component.select.rows.length, 1)
-    assert.equal(component.select.rows[0].label, 'Switch record')
+    assert.equal(component.select.rows[0].label, 'Go to another page')
     assert.equal(component.select.rows[0].value, '')
     assert.equal(component.select.rows[0].selected, true)
     component.destroy()
@@ -326,8 +326,8 @@ test('the closed control reads the switch label, not a generic select placeholde
     const closedText = { textContent: '' }
     component.$el.querySelector = () => closedText
     await component.init()
-    assert.equal(component.select.config.placeholderValue, 'Switch record')
-    assert.equal(closedText.textContent, 'Switch record')
+    assert.equal(component.select.config.placeholderValue, 'Go to another page')
+    assert.equal(closedText.textContent, 'Go to another page')
 })
 
 test('each row gets a labelled pin button that toggles without choosing the record', async () => {

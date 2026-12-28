@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 return [
-    'switch_record' => 'Datensatz wechseln',
+    'switch_record' => 'Zu einem anderen Eintrag wechseln',
     'pinned' => 'Angeheftet',
     'pin_record' => ':record anheften',
     'unpin_record' => ':record lösen',

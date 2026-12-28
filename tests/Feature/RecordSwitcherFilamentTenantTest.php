@@ -84,7 +84,7 @@ it('restricts Livewire navigation to reachable records in the active Filament te
             'recordKey' => (string) $current->getRouteKey(),
             'label' => 'Current',
             'limitResults' => 1,
-        ])->assertSee('Switch record')->call('getOptions');
+        ])->assertSee('Go to another')->call('getOptions');
 
         $component->assertReturned(fn (array $options): bool => array_column($options, 'label') === ['Allowed'] && $options[0]['ancestors'] === []);
         $component->call('getEditUrl', (string) $allowed->getRouteKey())

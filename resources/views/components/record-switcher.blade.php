@@ -11,9 +11,17 @@
     );
 @endphp
 
-<div>
+{{-- The name, then a small arrow. The rule is here because the package's own styles load after the page is drawn. --}}
+<div
+    style="display: flex; align-items: center; min-width: 0"
+    data-record-switcher
+>
     @if (filled($label))
-        <span>{{ $label }}</span>
+        <span
+            style="display: -webkit-box; min-width: 0; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2"
+            title="{{ $label }}"
+            >{{ $label }}</span
+        >
     @endif
     @if ($hasAlternatives)
         <div
@@ -24,7 +32,7 @@
             x-data="selectChangerComponent({
                 getResultsUsing: async (search) => await $wire.getOptions(search),
                 hasDynamicSearchResults: true,
-                label: @js(__('capell-record-switcher::switcher.switch_record')),
+                label: @js($switchLabel),
                 errorMessage: @js(__('capell-record-switcher::switcher.error')),
                 unavailableMessage: @js(__('capell-record-switcher::switcher.unavailable')),
                 loadingMessage:
@@ -58,12 +66,10 @@
 
             <select
                 x-ref="input"
-                aria-label="{{ __('capell-record-switcher::switcher.switch_record') }}"
-                class="pointer-events-none appearance-none border-none bg-transparent !bg-none p-0 text-2xl font-bold text-gray-950 sm:text-3xl dark:text-white"
+                aria-label="{{ $switchLabel }}"
+                style="width: 1.75rem; appearance: none; border: 0; background: none; color: transparent"
             >
-                <option value="">
-                    {{ __('capell-record-switcher::switcher.switch_record') }}
-                </option>
+                <option value="">{{ $switchLabel }}</option>
             </select>
         </div>
 

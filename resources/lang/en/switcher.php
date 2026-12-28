@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 return [
-    'switch_record' => 'Switch record',
+    'switch_record' => 'Go to another :record',
     'pinned' => 'Pinned',
     'pin_record' => 'Pin :record',
     'unpin_record' => 'Unpin :record',

@@ -24,13 +24,13 @@ beforeEach(function (): void {
     RecordSwitcherFixtures::createRecordsTable();
 });
 
-it('puts the Switch record menu under the title of an edit page that has no switcher code', function (): void {
+it('puts a small arrow to other records beside the title of an edit page that has no switcher code', function (): void {
     $current = RecordSwitcherTestRecord::query()->create(['name' => 'Gel plates', 'code' => 'gel']);
     RecordSwitcherTestRecord::query()->create(['name' => 'Carbon plates', 'code' => 'carbon']);
 
     $html = Livewire::test(RecordSwitcherPlainEditPage::class, ['record' => RecordSwitcherFixtures::routeKey($current)])
         ->assertSuccessful()
-        ->assertSeeHtmlInOrder(['fi-header-heading', 'Gel plates', '</h1>', 'Switch record'])
+        ->assertSeeHtmlInOrder(['fi-header-heading', 'Gel plates', '</h1>', 'Go to another record switcher test record'])
         ->html();
 
     // The page shows its own title, so the switcher does not repeat it.
@@ -60,7 +60,7 @@ it('leaves the menu off edit pages whose records it cannot list or link to', fun
     // Without a record title every option would read the same model label.
     Livewire::test(RecordSwitcherUntitledEditPage::class, ['record' => RecordSwitcherFixtures::routeKey($current)])
         ->assertSuccessful()
-        ->assertDontSee('Switch record');
+        ->assertDontSee('Go to another');
 
     // A nested resource's edit link needs its parent record.
     expect((new RecordSwitcherHeadingExtender)->supports(new RecordSwitcherNestedEditPage))->toBeFalse()

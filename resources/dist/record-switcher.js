@@ -49,7 +49,7 @@ function ot(i, e, t) {
         (r || (r = Array.prototype.slice.call(e, 0, s)), (r[s] = e[s]))
   return i.concat(r || Array.prototype.slice.call(e))
 }
-var w = {
+var S = {
     ADD_CHOICE: 'ADD_CHOICE',
     REMOVE_CHOICE: 'REMOVE_CHOICE',
     FILTER_CHOICES: 'FILTER_CHOICES',
@@ -86,34 +86,34 @@ var w = {
     PAGE_DOWN_KEY: 34,
   },
   at = ['fuseOptions', 'classNames'],
-  $ = {
+  B = {
     Text: 'text',
     SelectOne: 'select-one',
     SelectMultiple: 'select-multiple',
   },
   De = function (i) {
-    return { type: w.ADD_CHOICE, choice: i }
+    return { type: S.ADD_CHOICE, choice: i }
   },
   lt = function (i) {
-    return { type: w.REMOVE_CHOICE, choice: i }
+    return { type: S.REMOVE_CHOICE, choice: i }
   },
   ct = function (i) {
-    return { type: w.FILTER_CHOICES, results: i }
+    return { type: S.FILTER_CHOICES, results: i }
   },
   ht = function (i) {
-    return { type: w.ACTIVATE_CHOICES, active: i }
+    return { type: S.ACTIVATE_CHOICES, active: i }
   },
   ut = function (i) {
-    return { type: w.ADD_GROUP, group: i }
+    return { type: S.ADD_GROUP, group: i }
   },
   xe = function (i) {
-    return { type: w.ADD_ITEM, item: i }
+    return { type: S.ADD_ITEM, item: i }
   },
   Me = function (i) {
-    return { type: w.REMOVE_ITEM, item: i }
+    return { type: S.REMOVE_ITEM, item: i }
   },
-  ee = function (i, e) {
-    return { type: w.HIGHLIGHT_ITEM, item: i, highlighted: e }
+  te = function (i, e) {
+    return { type: S.HIGHLIGHT_ITEM, item: i, highlighted: e }
   },
   dt = function (i, e) {
     return Math.floor(Math.random() * (e - i) + i)
@@ -153,11 +153,11 @@ var w = {
       s
     )
   },
-  Q = function (i) {
+  Z = function (i) {
     if (typeof i != 'string') {
       if (i == null) return ''
       if (typeof i == 'object') {
-        if ('raw' in i) return Q(i.raw)
+        if ('raw' in i) return Z(i.raw)
         if ('trusted' in i) return i.trusted
       }
       return i
@@ -213,11 +213,11 @@ var w = {
       keyCode: e,
     }
   },
-  X = function (i, e, t) {
-    return typeof i == 'function' ? i(Q(e), R(e), t) : i
+  J = function (i, e, t) {
+    return typeof i == 'function' ? i(Z(e), R(e), t) : i
   },
   Oe = function (i, e) {
-    return i ? ze(e) : Q(e)
+    return i ? ze(e) : Z(e)
   },
   K = function (i, e, t) {
     i.innerHTML = Oe(e, t)
@@ -250,10 +250,10 @@ var w = {
       return s.indexOf(n) < 0
     })
   },
-  oe = function (i) {
+  ae = function (i) {
     return Array.isArray(i) ? i : [i]
   },
-  U = function (i) {
+  q = function (i) {
     return i && Array.isArray(i)
       ? i
           .map(function (e) {
@@ -264,11 +264,11 @@ var w = {
   },
   E = function (i, e) {
     var t
-    ;(t = i.classList).add.apply(t, oe(e))
+    ;(t = i.classList).add.apply(t, ae(e))
   },
   M = function (i, e) {
     var t
-    ;(t = i.classList).remove.apply(t, oe(e))
+    ;(t = i.classList).remove.apply(t, ae(e))
   },
   bt = function (i) {
     if (typeof i < 'u')
@@ -379,14 +379,14 @@ var w = {
       (i.prototype.enable = function () {
         ;(M(this.element, this.classNames.disabledState),
           this.element.removeAttribute('aria-disabled'),
-          this.type === $.SelectOne &&
+          this.type === B.SelectOne &&
             this.element.setAttribute('tabindex', '0'),
           (this.isDisabled = !1))
       }),
       (i.prototype.disable = function () {
         ;(E(this.element, this.classNames.disabledState),
           this.element.setAttribute('aria-disabled', 'true'),
-          this.type === $.SelectOne &&
+          this.type === B.SelectOne &&
             this.element.setAttribute('tabindex', '-1'),
           (this.isDisabled = !0))
       }),
@@ -523,7 +523,7 @@ var w = {
         this.element.removeAttribute('aria-activedescendant')
       }),
       (i.prototype._onInput = function () {
-        this.type !== $.SelectOne && this.setWidth()
+        this.type !== B.SelectOne && this.setWidth()
       }),
       (i.prototype._onPaste = function (e) {
         this.preventPaste && e.preventDefault()
@@ -665,7 +665,7 @@ var w = {
     }
     return e
   })(Xe),
-  z = function (i, e) {
+  X = function (i, e) {
     return (e === void 0 && (e = !0), typeof i > 'u' ? e : !!i)
   },
   Je = function (i) {
@@ -680,7 +680,7 @@ var w = {
   },
   P = function (i, e, t) {
     if ((t === void 0 && (t = !0), typeof i == 'string')) {
-      var s = Q(i),
+      var s = Z(i),
         n = t || s === i ? i : { escaped: s, raw: i },
         r = P({ value: i, label: n, selected: !0 }, !1)
       return r
@@ -709,10 +709,10 @@ var w = {
         rank: 0,
         value: c.value,
         label: c.label || c.value,
-        active: z(c.active),
-        selected: z(c.selected, !1),
-        disabled: z(c.disabled, !1),
-        placeholder: z(c.placeholder, !1),
+        active: X(c.active),
+        selected: X(c.selected, !1),
+        disabled: X(c.disabled, !1),
+        placeholder: X(c.placeholder, !1),
         highlighted: !1,
         labelClass: Je(c.labelClass),
         labelDescription: c.labelDescription,
@@ -917,7 +917,7 @@ var w = {
       return 'Remove item'
     },
     removeItemLabelText: function (i, e, t) {
-      return 'Remove item: '.concat(t ? Q(t.label) : i)
+      return 'Remove item: '.concat(t ? Z(t.label) : i)
     },
     maxItemText: function (i) {
       return 'Only '.concat(i, ' values can be added')
@@ -940,20 +940,20 @@ function xt(i, e, t) {
   var s = i,
     n = !0
   switch (e.type) {
-    case w.ADD_ITEM: {
+    case S.ADD_ITEM: {
       e.item.selected = !0
       var r = e.item.element
       ;(r && ((r.selected = !0), r.setAttribute('selected', '')),
         s.push(e.item))
       break
     }
-    case w.REMOVE_ITEM: {
+    case S.REMOVE_ITEM: {
       e.item.selected = !1
       var r = e.item.element
       if (r) {
         ;((r.selected = !1), r.removeAttribute('selected'))
         var o = r.parentElement
-        o && Qe(o) && o.type === $.SelectOne && (o.value = '')
+        o && Qe(o) && o.type === B.SelectOne && (o.value = '')
       }
       ;(He(e.item),
         (s = s.filter(function (c) {
@@ -961,14 +961,14 @@ function xt(i, e, t) {
         })))
       break
     }
-    case w.REMOVE_CHOICE: {
+    case S.REMOVE_CHOICE: {
       ;(He(e.choice),
         (s = s.filter(function (h) {
           return h.id !== e.choice.id
         })))
       break
     }
-    case w.HIGHLIGHT_ITEM: {
+    case S.HIGHLIGHT_ITEM: {
       var a = e.highlighted,
         l = s.find(function (h) {
           return h.id === e.item.id
@@ -995,11 +995,11 @@ function Mt(i, e) {
   var t = i,
     s = !0
   switch (e.type) {
-    case w.ADD_GROUP: {
+    case S.ADD_GROUP: {
       t.push(e.group)
       break
     }
-    case w.CLEAR_CHOICES: {
+    case S.CLEAR_CHOICES: {
       t = []
       break
     }
@@ -1014,11 +1014,11 @@ function Nt(i, e, t) {
   var s = i,
     n = !0
   switch (e.type) {
-    case w.ADD_CHOICE: {
+    case S.ADD_CHOICE: {
       s.push(e.choice)
       break
     }
-    case w.REMOVE_CHOICE: {
+    case S.REMOVE_CHOICE: {
       ;((e.choice.choiceEl = void 0),
         e.choice.group &&
           (e.choice.group.choices = e.choice.group.choices.filter(function (o) {
@@ -1029,12 +1029,12 @@ function Nt(i, e, t) {
         })))
       break
     }
-    case w.ADD_ITEM:
-    case w.REMOVE_ITEM: {
+    case S.ADD_ITEM:
+    case S.REMOVE_ITEM: {
       e.item.choiceEl = void 0
       break
     }
-    case w.FILTER_CHOICES: {
+    case S.FILTER_CHOICES: {
       var r = []
       ;(e.results.forEach(function (o) {
         r[o.item.id] = o
@@ -1048,14 +1048,14 @@ function Nt(i, e, t) {
         }))
       break
     }
-    case w.ACTIVATE_CHOICES: {
+    case S.ACTIVATE_CHOICES: {
       s.forEach(function (o) {
         ;((o.active = e.active),
           t && t.appendGroupInSearch && (o.choiceEl = void 0))
       })
       break
     }
-    case w.CLEAR_CHOICES: {
+    case S.CLEAR_CHOICES: {
       s = []
       break
     }
@@ -1245,7 +1245,7 @@ function Ve(i, e) {
   }
   return t
 }
-function q(i) {
+function Y(i) {
   for (var e = 1; e < arguments.length; e++) {
     var t = arguments[e] != null ? arguments[e] : {}
     e % 2
@@ -1405,7 +1405,7 @@ var Yt = { includeMatches: !1, findAllMatches: !1, minMatchCharLength: 1 },
     ignoreFieldNorm: !1,
     fieldNormWeight: 1,
   },
-  y = q(q(q(q({}, zt), Yt), Xt), Jt),
+  y = Y(Y(Y(Y({}, zt), Yt), Xt), Jt),
   Qt = /[^ ]+/g
 function Zt(i = 1, e = 3) {
   let t = new Map(),
@@ -1423,7 +1423,7 @@ function Zt(i = 1, e = 3) {
     },
   }
 }
-var J = class {
+var Q = class {
   constructor({
     getFn: e = y.getFn,
     fieldNormWeight: t = y.fieldNormWeight,
@@ -1516,7 +1516,7 @@ function st(
   e,
   { getFn: t = y.getFn, fieldNormWeight: s = y.fieldNormWeight } = {},
 ) {
-  let n = new J({ getFn: t, fieldNormWeight: s })
+  let n = new Q({ getFn: t, fieldNormWeight: s })
   return (n.setKeys(i.map(it)), n.setSources(e), n.create(), n)
 }
 function ei(
@@ -1524,10 +1524,10 @@ function ei(
   { getFn: e = y.getFn, fieldNormWeight: t = y.fieldNormWeight } = {},
 ) {
   let { keys: s, records: n } = i,
-    r = new J({ getFn: e, fieldNormWeight: t })
+    r = new Q({ getFn: e, fieldNormWeight: t })
   return (r.setKeys(s), r.setIndexRecords(n), r)
 }
-function te(
+function ie(
   i,
   {
     errors: e = 0,
@@ -1557,7 +1557,7 @@ function ti(i = [], e = y.minMatchCharLength) {
   }
   return (i[r - 1] && r - s >= e && t.push([s, r - 1]), t)
 }
-var G = 32
+var W = 32
 function ii(
   i,
   e,
@@ -1572,7 +1572,7 @@ function ii(
     ignoreLocation: h = y.ignoreLocation,
   } = {},
 ) {
-  if (e.length > G) throw new Error(Gt(G))
+  if (e.length > W) throw new Error(Gt(W))
   let c = e.length,
     u = i.length,
     f = Math.max(0, Math.min(s, u)),
@@ -1582,64 +1582,64 @@ function ii(
     b = _ ? Array(u) : [],
     d
   for (; (d = i.indexOf(e, m)) > -1;) {
-    let D = te(e, {
+    let D = ie(e, {
       currentLocation: d,
       expectedLocation: f,
       distance: n,
       ignoreLocation: h,
     })
     if (((v = Math.min(D, v)), (m = d + c), _)) {
-      let j = 0
-      for (; j < c;) ((b[d + j] = 1), (j += 1))
+      let V = 0
+      for (; V < c;) ((b[d + V] = 1), (V += 1))
     }
   }
   m = -1
-  let p = [],
-    g = 1,
-    S = c + u,
+  let g = [],
+    p = 1,
+    w = c + u,
     C = 1 << (c - 1)
   for (let D = 0; D < c; D += 1) {
-    let j = 0,
-      V = S
-    for (; j < V;)
-      (te(e, {
+    let V = 0,
+      $ = w
+    for (; V < $;)
+      (ie(e, {
         errors: D,
-        currentLocation: f + V,
+        currentLocation: f + $,
         expectedLocation: f,
         distance: n,
         ignoreLocation: h,
       }) <= v
-        ? (j = V)
-        : (S = V),
-        (V = Math.floor((S - j) / 2 + j)))
-    S = V
-    let Te = Math.max(1, f - V + 1),
-      le = o ? u : Math.min(f + V, u) + c,
-      W = Array(le + 2)
-    W[le + 1] = (1 << D) - 1
+        ? (V = $)
+        : (w = $),
+        ($ = Math.floor((w - V) / 2 + V)))
+    w = $
+    let Te = Math.max(1, f - $ + 1),
+      le = o ? u : Math.min(f + $, u) + c,
+      U = Array(le + 2)
+    U[le + 1] = (1 << D) - 1
     for (let x = le; x >= Te; x -= 1) {
-      let Z = x - 1,
-        Le = t[i.charAt(Z)]
+      let ee = x - 1,
+        Le = t[i.charAt(ee)]
       if (
-        (_ && (b[Z] = +!!Le),
-        (W[x] = ((W[x + 1] << 1) | 1) & Le),
-        D && (W[x] |= ((p[x + 1] | p[x]) << 1) | 1 | p[x + 1]),
-        W[x] & C &&
-          ((g = te(e, {
+        (_ && (b[ee] = +!!Le),
+        (U[x] = ((U[x + 1] << 1) | 1) & Le),
+        D && (U[x] |= ((g[x + 1] | g[x]) << 1) | 1 | g[x + 1]),
+        U[x] & C &&
+          ((p = ie(e, {
             errors: D,
-            currentLocation: Z,
+            currentLocation: ee,
             expectedLocation: f,
             distance: n,
             ignoreLocation: h,
           })),
-          g <= v))
+          p <= v))
       ) {
-        if (((v = g), (m = Z), m <= f)) break
+        if (((v = p), (m = ee), m <= f)) break
         Te = Math.max(1, 2 * f - m)
       }
     }
     if (
-      te(e, {
+      ie(e, {
         errors: D + 1,
         currentLocation: f,
         expectedLocation: f,
@@ -1648,14 +1648,14 @@ function ii(
       }) > v
     )
       break
-    p = W
+    g = U
   }
-  let ae = { isMatch: m >= 0, score: Math.max(0.001, g) }
+  let j = { isMatch: m >= 0, score: Math.max(0.001, p) }
   if (_) {
     let D = ti(b, a)
-    D.length ? l && (ae.indices = D) : (ae.isMatch = !1)
+    D.length ? l && (j.indices = D) : (j.isMatch = !1)
   }
-  return ae
+  return j
 }
 function si(i) {
   let e = {}
@@ -1665,7 +1665,7 @@ function si(i) {
   }
   return e
 }
-var ie = class {
+var se = class {
     constructor(
       e,
       {
@@ -1699,13 +1699,13 @@ var ie = class {
           this.chunks.push({ pattern: f, alphabet: si(f), startIndex: v })
         },
         u = this.pattern.length
-      if (u > G) {
+      if (u > W) {
         let f = 0,
-          v = u % G,
+          v = u % W,
           m = u - v
-        for (; f < m;) (c(this.pattern.substr(f, G), f), (f += G))
+        for (; f < m;) (c(this.pattern.substr(f, W), f), (f += W))
         if (v) {
-          let _ = u - G
+          let _ = u - W
           c(this.pattern.substr(_), _)
         }
       } else c(this.pattern, 0)
@@ -1730,8 +1730,8 @@ var ie = class {
       this.chunks.forEach(({ pattern: m, alphabet: _, startIndex: b }) => {
         let {
           isMatch: d,
-          score: p,
-          indices: g,
+          score: g,
+          indices: p,
         } = ii(e, m, _, {
           location: n + b,
           distance: r,
@@ -1741,7 +1741,7 @@ var ie = class {
           includeMatches: s,
           ignoreLocation: h,
         })
-        ;(d && (f = !0), (u += p), d && g && (c = [...c, ...g]))
+        ;(d && (f = !0), (u += g), d && p && (c = [...c, ...p]))
       })
       let v = { isMatch: f, score: f ? u / this.chunks.length : 1 }
       return (f && s && (v.indices = c), v)
@@ -1883,7 +1883,7 @@ var me = class extends F {
       return { isMatch: t, score: t ? 0 : 1, indices: [0, e.length - 1] }
     }
   },
-  se = class extends F {
+  ne = class extends F {
     constructor(
       e,
       {
@@ -1898,7 +1898,7 @@ var me = class extends F {
       } = {},
     ) {
       ;(super(e),
-        (this._bitapSearch = new ie(e, {
+        (this._bitapSearch = new se(e, {
           location: t,
           threshold: s,
           distance: n,
@@ -1922,7 +1922,7 @@ var me = class extends F {
       return this._bitapSearch.searchIn(e)
     }
   },
-  ne = class extends F {
+  re = class extends F {
     constructor(e) {
       super(e)
     }
@@ -1946,7 +1946,7 @@ var me = class extends F {
       return { isMatch: o, score: o ? 0 : 1, indices: n }
     }
   },
-  Ee = [me, ne, _e, ge, be, ye, ve, se],
+  Ee = [me, re, _e, ge, be, ye, ve, ne],
   We = Ee.length,
   ni = / +(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)/,
   ri = '|'
@@ -1979,7 +1979,7 @@ function oi(i, e = {}) {
     return n
   })
 }
-var ai = new Set([se.type, ne.type]),
+var ai = new Set([ne.type, re.type]),
   Ce = class {
     constructor(
       e,
@@ -2052,14 +2052,14 @@ function Se(i, e) {
     let n = we[t]
     if (n.condition(i, e)) return new n(i, e)
   }
-  return new ie(i, e)
+  return new se(i, e)
 }
-var re = { AND: '$and', OR: '$or' },
+var oe = { AND: '$and', OR: '$or' },
   Ie = { PATH: '$path', PATTERN: '$val' },
-  Ae = (i) => !!(i[re.AND] || i[re.OR]),
+  Ae = (i) => !!(i[oe.AND] || i[oe.OR]),
   ci = (i) => !!i[Ie.PATH],
   hi = (i) => !H(i) && et(i) && !Ae(i),
-  Ue = (i) => ({ [re.AND]: Object.keys(i).map((e) => ({ [e]: i[e] })) })
+  Ue = (i) => ({ [oe.AND]: Object.keys(i).map((e) => ({ [e]: i[e] })) })
 function nt(i, e, { auto: t = !0 } = {}) {
   let s = (n) => {
     let r = Object.keys(n),
@@ -2137,15 +2137,15 @@ function pi(
     })
   )
 }
-var B = class {
+var G = class {
   constructor(e, t = {}, s) {
-    ;((this.options = q(q({}, y), t)),
+    ;((this.options = Y(Y({}, y), t)),
       this.options.useExtendedSearch,
       (this._keyStore = new fe(this.options.keys)),
       this.setCollection(e, s))
   }
   setCollection(e, t) {
-    if (((this._docs = e), t && !(t instanceof J))) throw new Error($t)
+    if (((this._docs = e), t && !(t instanceof Q))) throw new Error($t)
     this._myIndex =
       t ||
       st(this.options.keys, this._docs, {
@@ -2225,7 +2225,7 @@ var B = class {
           let v = a.children[u],
             m = s(v, l, h)
           if (m.length) c.push(...m)
-          else if (a.operator === re.AND) return []
+          else if (a.operator === oe.AND) return []
         }
         return c
       },
@@ -2279,11 +2279,11 @@ var B = class {
     return n
   }
 }
-B.version = '7.0.0'
-B.createIndex = st
-B.parseIndex = ei
-B.config = y
-B.parseQuery = nt
+G.version = '7.0.0'
+G.createIndex = st
+G.parseIndex = ei
+G.config = y
+G.parseQuery = nt
 li(Ce)
 var mi = (function () {
   function i(e) {
@@ -2304,7 +2304,7 @@ var mi = (function () {
       return !this._haystack.length
     }),
     (i.prototype.search = function (e) {
-      this._fuse || (this._fuse = new B(this._haystack, this._fuseOptions))
+      this._fuse || (this._fuse = new G(this._haystack, this._fuseOptions))
       var t = this._fuse.search(e)
       return t.map(function (s, n) {
         return { item: s.item, score: s.score || 0, rank: n + 1 }
@@ -2325,7 +2325,7 @@ var _i = function (i) {
       n = e.customProperties,
       r = e.labelClass,
       o = e.labelDescription
-    ;(r && (s.labelClass = oe(r).join(' ')),
+    ;(r && (s.labelClass = ae(r).join(' ')),
       o && (s.labelDescription = R(o)),
       t &&
         n &&
@@ -2420,9 +2420,9 @@ var _i = function (i) {
         var b = document.createElement('button')
         ;((b.type = 'button'), E(b, h))
         var d = N(e)
-        K(b, !0, X(r, e.value, d))
-        var p = X(o, e.value, d)
-        ;(p && b.setAttribute('aria-label', p),
+        K(b, !0, J(r, e.value, d))
+        var g = J(o, e.value, d)
+        ;(g && b.setAttribute('aria-label', g),
           (b.dataset.button = ''),
           n ? m.insertAdjacentElement('afterbegin', b) : m.appendChild(b))
       }
@@ -2484,10 +2484,10 @@ var _i = function (i) {
         ;(K(d, n, v), E(d, e.labelClass), (b = d), _.appendChild(d))
       } else K(_, n, v)
       if (e.labelDescription) {
-        var p = ''.concat(e.elementId, '-description')
-        b.setAttribute('aria-describedby', p)
-        var g = document.createElement('span')
-        ;(K(g, n, e.labelDescription), (g.id = p), E(g, u), _.appendChild(g))
+        var g = ''.concat(e.elementId, '-description')
+        b.setAttribute('aria-describedby', g)
+        var p = document.createElement('span')
+        ;(K(p, n, e.labelDescription), (p.id = g), E(p, u), _.appendChild(p))
       }
       return (
         e.selected && E(_, h),
@@ -2581,7 +2581,7 @@ var _i = function (i) {
   ue = function (i) {
     if (i) return i.dataset.id ? parseInt(i.dataset.id, 10) : void 0
   },
-  Y = '[data-choice-selectable]',
+  z = '[data-choice-selectable]',
   rt = (function () {
     function i(e, t) {
       ;(e === void 0 && (e = '[data-choice]'), t === void 0 && (t = {}))
@@ -2607,11 +2607,11 @@ var _i = function (i) {
             : 'Expected one of the following types text|select-one|select-multiple',
         )
       var l = a.type,
-        h = l === $.Text
+        h = l === B.Text
       ;((h || r.maxItemCount !== 1) && (r.singleModeForMultiSelect = !1),
-        r.singleModeForMultiSelect && (l = $.SelectMultiple))
-      var c = l === $.SelectOne,
-        u = l === $.SelectMultiple,
+        r.singleModeForMultiSelect && (l = B.SelectMultiple))
+      var c = l === B.SelectOne,
+        u = l === B.SelectMultiple,
         f = c || u
       if (
         ((this._elementType = l),
@@ -2624,7 +2624,7 @@ var _i = function (i) {
           (r.renderSelectedChoices = r.renderSelectedChoices === 'always' || c),
         r.closeDropdownOnSelect === 'auto'
           ? (r.closeDropdownOnSelect = h || c || r.singleModeForMultiSelect)
-          : (r.closeDropdownOnSelect = z(r.closeDropdownOnSelect)),
+          : (r.closeDropdownOnSelect = X(r.closeDropdownOnSelect)),
         r.placeholder &&
           (r.placeholderValue
             ? (this._hasNonChoicePlaceholder = !0)
@@ -2784,7 +2784,7 @@ var _i = function (i) {
         })
         return !s || s.highlighted
           ? this
-          : (this._store.dispatch(ee(s, !0)),
+          : (this._store.dispatch(te(s, !0)),
             t && this.passedElement.triggerEvent(O.highlightItem, N(s)),
             this)
       }),
@@ -2795,7 +2795,7 @@ var _i = function (i) {
         })
         return !s || !s.highlighted
           ? this
-          : (this._store.dispatch(ee(s, !1)),
+          : (this._store.dispatch(te(s, !1)),
             t && this.passedElement.triggerEvent(O.unhighlightItem, N(s)),
             this)
       }),
@@ -2805,7 +2805,7 @@ var _i = function (i) {
           this._store.withTxn(function () {
             e._store.items.forEach(function (t) {
               t.highlighted ||
-                (e._store.dispatch(ee(t, !0)),
+                (e._store.dispatch(te(t, !0)),
                 e.passedElement.triggerEvent(O.highlightItem, N(t)))
             })
           }),
@@ -2818,7 +2818,7 @@ var _i = function (i) {
           this._store.withTxn(function () {
             e._store.items.forEach(function (t) {
               t.highlighted &&
-                (e._store.dispatch(ee(t, !1)),
+                (e._store.dispatch(te(t, !1)),
                 e.passedElement.triggerEvent(O.highlightItem, N(t)))
             })
           }),
@@ -2880,7 +2880,7 @@ var _i = function (i) {
                 e || t.input.focus(),
                 t.passedElement.triggerEvent(O.showDropdown))
               var n = t.choiceList.element.querySelector(
-                U(t.config.classNames.selectedState),
+                q(t.config.classNames.selectedState),
               )
               n !== null &&
                 !Pe(n, t.choiceList.element) &&
@@ -3170,23 +3170,23 @@ var _i = function (i) {
             m = null,
             _ = function (b, d) {
               n ? b.sort(_t) : s.shouldSort && b.sort(s.sorter)
-              var p = b.length
-              ;((p = !d && l > 0 && p > l ? l : p),
-                p--,
-                b.every(function (g, S) {
+              var g = b.length
+              ;((g = !d && l > 0 && g > l ? l : g),
+                g--,
+                b.every(function (p, w) {
                   var C =
-                    g.choiceEl ||
+                    p.choiceEl ||
                     e._templates.choice(
                       s,
-                      g,
+                      p,
                       s.itemSelectText,
-                      f && g.group ? g.group.label : void 0,
+                      f && p.group ? p.group.label : void 0,
                     )
                   return (
-                    (g.choiceEl = C),
+                    (p.choiceEl = C),
                     c.appendChild(C),
-                    n || !g.selected ? (v = !0) : m || (m = C),
-                    S < p
+                    n || !p.selected ? (v = !0) : m || (m = C),
+                    w < g
                   )
                 }))
             }
@@ -3216,8 +3216,8 @@ var _i = function (i) {
                   var d = u(b.choices)
                   if (d.length) {
                     if (b.label) {
-                      var p = b.groupEl || e._templates.choiceGroup(e.config, b)
-                      ;((b.groupEl = p), p.remove(), c.appendChild(p))
+                      var g = b.groupEl || e._templates.choiceGroup(e.config, b)
+                      ;((b.groupEl = g), g.remove(), c.appendChild(g))
                     }
                     _(d, !0)
                   }
@@ -3257,7 +3257,7 @@ var _i = function (i) {
         if (this._isSelectOneElement) {
           var h = s.children.length
           if (l || h > 1) {
-            var c = s.querySelector(U(n.classNames.placeholder))
+            var c = s.querySelector(q(n.classNames.placeholder))
             c && c.remove()
           } else
             !l &&
@@ -3314,7 +3314,7 @@ var _i = function (i) {
       (i.prototype._clearNotice = function () {
         if (this._notice) {
           var e = this.choiceList.element.querySelector(
-            U(this.config.classNames.notice),
+            q(this.config.classNames.notice),
           )
           ;(e && e.remove(), (this._notice = void 0))
         }
@@ -3517,7 +3517,7 @@ var _i = function (i) {
           (s &&
             typeof t.addItemFilter == 'function' &&
             !t.addItemFilter(e) &&
-            ((s = !1), (n = X(t.customAddItemText, e, void 0))),
+            ((s = !1), (n = J(t.customAddItemText, e, void 0))),
           s)
         ) {
           var r = this._store.choices.find(function (o) {
@@ -3527,11 +3527,11 @@ var _i = function (i) {
             if (this._isSelectElement)
               return (this._displayNotice('', I.addChoice), !1)
             t.duplicateItemsAllowed ||
-              ((s = !1), (n = X(t.uniqueItemText, e, void 0)))
+              ((s = !1), (n = J(t.uniqueItemText, e, void 0)))
           }
         }
         return (
-          s && (n = X(t.addItemText, e, void 0)),
+          s && (n = J(t.addItemText, e, void 0)),
           n && this._displayNotice(n, I.addChoice),
           s
         )
@@ -3707,7 +3707,7 @@ var _i = function (i) {
           return
         }
         var o = this.dropdown.element.querySelector(
-          U(this.config.classNames.highlightedState),
+          q(this.config.classNames.highlightedState),
         )
         if (!(o && this._handleChoiceAction(o))) {
           if (!r || !n) {
@@ -3747,14 +3747,14 @@ var _i = function (i) {
           if (r)
             n > 0
               ? (o = this.dropdown.element.querySelector(
-                  ''.concat(Y, ':last-of-type'),
+                  ''.concat(z, ':last-of-type'),
                 ))
-              : (o = this.dropdown.element.querySelector(Y))
+              : (o = this.dropdown.element.querySelector(z))
           else {
             var a = this.dropdown.element.querySelector(
-              U(this.config.classNames.highlightedState),
+              q(this.config.classNames.highlightedState),
             )
-            a ? (o = pt(a, Y, n)) : (o = this.dropdown.element.querySelector(Y))
+            a ? (o = pt(a, z, n)) : (o = this.dropdown.element.querySelector(z))
           }
           ;(o &&
             (Pe(o, this.choiceList.element, n) ||
@@ -3876,14 +3876,14 @@ var _i = function (i) {
       }),
       (i.prototype._removeHighlightedChoices = function () {
         var e = this.config.classNames.highlightedState,
-          t = Array.from(this.dropdown.element.querySelectorAll(U(e)))
+          t = Array.from(this.dropdown.element.querySelectorAll(q(e)))
         t.forEach(function (s) {
           ;(M(s, e), s.setAttribute('aria-selected', 'false'))
         })
       }),
       (i.prototype._highlightChoice = function (e) {
         e === void 0 && (e = null)
-        var t = Array.from(this.dropdown.element.querySelectorAll(Y))
+        var t = Array.from(this.dropdown.element.querySelectorAll(z))
         if (t.length) {
           var s = e,
             n = this.config.classNames.highlightedState
@@ -3974,7 +3974,7 @@ var _i = function (i) {
         var e = this,
           t = this.config.callbackOnCreateTemplates,
           s = {}
-        typeof t == 'function' && (s = t.call(this, mt, Oe, oe))
+        typeof t == 'function' && (s = t.call(this, mt, Oe, ae))
         var n = {}
         ;(Object.keys(this._templates).forEach(function (r) {
           r in s ? (n[r] = s[r].bind(e)) : (n[r] = e._templates[r].bind(e))
@@ -4181,6 +4181,8 @@ function Ei({
           placeholder: 'choices__placeholder',
         },
       })),
+        this.select.containerOuter?.element?.setAttribute?.('aria-label', t),
+        this.select.containerInner?.element?.setAttribute?.('title', t),
         this.refreshPlaceholder(),
         (this._handlers.showDropdown = async () => {
           if (this.suppressRefresh) {
@@ -4193,30 +4195,30 @@ function Ei({
           let p = this.select.getValue(!0) ?? null
           if ((this.setChoices([{ label: t, value: f, selected: !0 }]), !p))
             return
-          let g = ++this.searchRequest
+          let w = ++this.searchRequest
           try {
-            let S = await b(p)
-            if (this.destroyed || g !== this.searchRequest) return
-            let C = S ? new URL(S, window.location.href) : null
+            let C = await b(p)
+            if (this.destroyed || w !== this.searchRequest) return
+            let j = C ? new URL(C, window.location.href) : null
             if (
-              !C ||
-              !['http:', 'https:'].includes(C.protocol) ||
-              C.origin !== window.location.origin
+              !j ||
+              !['http:', 'https:'].includes(j.protocol) ||
+              j.origin !== window.location.origin
             ) {
               this.showMessage(r)
               return
             }
-            window.location.assign(C.href)
+            window.location.assign(j.href)
           } catch {
-            !this.destroyed && g === this.searchRequest && this.showMessage(n)
+            !this.destroyed && w === this.searchRequest && this.showMessage(n)
           }
         }),
         (this._handlers.search = async () => {
           ;(++this.searchRequest, (this.isSearching = !0))
         }))
-      let d = window.Alpine
-      ;((this._handlers.debouncedSearch = d?.debounce
-        ? d.debounce(async (p) => {
+      let g = window.Alpine
+      ;((this._handlers.debouncedSearch = g?.debounce
+        ? g.debounce(async (p) => {
             ;(await this.refreshChoices({ search: p.detail.value?.trim() }),
               (this.isSearching = !1))
           }, 120)
@@ -4232,10 +4234,10 @@ function Ei({
             this.select?.dropdown?.isActive
           ) {
             p.preventDefault()
-            let g = this.select.dropdown.element.querySelector(
+            let w = this.select.dropdown.element.querySelector(
               '.choices__item.is-highlighted',
             )?.dataset.value
-            g && this.togglePinned(g)
+            w && this.togglePinned(w)
           } else
             p.key === 'Escape' && this.select?.dropdown?.isActive
               ? (p.preventDefault(),
@@ -4256,11 +4258,11 @@ function Ei({
         ),
         this.$el.addEventListener('keydown', this._handlers.keydown),
         (this._handlers.pinPointer = (p) => {
-          let g = p.target?.closest?.('[data-pin-toggle]')
-          g &&
+          let w = p.target?.closest?.('[data-pin-toggle]')
+          w &&
             (p.preventDefault(),
             p.stopPropagation(),
-            p.type === 'click' && this.togglePinned(g.dataset.recordKey))
+            p.type === 'click' && this.togglePinned(w.dataset.recordKey))
         }),
         ['mousedown', 'click'].forEach((p) =>
           this.select.dropdown.element.addEventListener(
@@ -4310,19 +4312,19 @@ function Ei({
     },
     async refreshChoices(d = {}) {
       if (this.destroyed) return
-      let p,
-        g = ++this.searchRequest
+      let g,
+        p = ++this.searchRequest
       ;((this.lastSearch = d.search), this.scheduleLoadingChoice(d.search))
       try {
-        p = await this.getChoices(d)
+        g = await this.getChoices(d)
       } catch {
-        p = [{ label: n, value: '', disabled: !0 }]
+        g = [{ label: n, value: '', disabled: !0 }]
       }
       this.destroyed ||
-        g !== this.searchRequest ||
+        p !== this.searchRequest ||
         (window.clearTimeout(this._loadingTimer),
         this.refreshPlaceholder(),
-        this.setChoices(p.length ? p : [{ label: o, value: '', disabled: !0 }]),
+        this.setChoices(g.length ? g : [{ label: o, value: '', disabled: !0 }]),
         (this.isSearching = !1),
         this.highlightSelectedChoice())
     },
@@ -4366,52 +4368,52 @@ function Ei({
         this.select.dropdown.element
           .querySelectorAll?.('.choices__item[data-choice-selectable]')
           ?.forEach((d) => {
-            let p = this.pinnable.get(d.dataset.value)
-            if (!p) return
-            let g = p.pinned === !0,
-              S = d.ownerDocument,
+            let g = this.pinnable.get(d.dataset.value)
+            if (!g) return
+            let p = g.pinned === !0,
+              w = d.ownerDocument,
               C = d.querySelector('[data-pin-toggle]')
             ;(C ||
-              ((C = S.createElement('button')),
+              ((C = w.createElement('button')),
               (C.type = 'button'),
               (C.tabIndex = -1),
               (C.className = 'filament-record-switcher__pin'),
               C.setAttribute('data-pin-toggle', ''),
               C.setAttribute('aria-keyshortcuts', 'Alt+P'),
-              C.append(this.pinIcon(S)),
+              C.append(this.pinIcon(w)),
               d.classList.add('has-pin'),
               d.append(C)),
               (C.dataset.recordKey = d.dataset.value),
-              C.setAttribute('aria-pressed', String(g)),
+              C.setAttribute('aria-pressed', String(p)),
               C.setAttribute(
                 'aria-label',
-                (g ? m : l).replace(':record', p.label),
+                (p ? m : l).replace(':record', g.label),
               ),
-              C.classList.toggle('is-pinned', g))
+              C.classList.toggle('is-pinned', p))
           })
     },
     pinIcon(d) {
-      let p = 'http://www.w3.org/2000/svg',
-        g = d.createElementNS(p, 'svg'),
-        S = d.createElementNS(p, 'path')
+      let g = 'http://www.w3.org/2000/svg',
+        p = d.createElementNS(g, 'svg'),
+        w = d.createElementNS(g, 'path')
       return (
-        g.setAttribute('viewBox', '0 0 24 24'),
-        g.setAttribute('aria-hidden', 'true'),
-        g.setAttribute('focusable', 'false'),
-        S.setAttribute(
+        p.setAttribute('viewBox', '0 0 24 24'),
+        p.setAttribute('aria-hidden', 'true'),
+        p.setAttribute('focusable', 'false'),
+        w.setAttribute(
           'd',
           'M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z',
         ),
-        g.append(S),
-        g
+        p.append(w),
+        p
       )
     },
     async togglePinned(d) {
-      let p = this.pinnable.get(d)
-      if (!(!p || this.destroyed))
+      let g = this.pinnable.get(d)
+      if (!(!g || this.destroyed))
         try {
-          let g = await v(d)
-          ;(this.announce((g ? h : _).replace(':record', p.label)),
+          let p = await v(d)
+          ;(this.announce((p ? h : _).replace(':record', g.label)),
             await this.refreshChoices({ search: this.lastSearch }))
         } catch {
           this.showMessage(n)
@@ -4419,8 +4421,8 @@ function Ei({
     },
     announce(d) {
       if (!this.statusElement) {
-        let p = this.$el.ownerDocument
-        ;((this.statusElement = p.createElement('span')),
+        let g = this.$el.ownerDocument
+        ;((this.statusElement = g.createElement('span')),
           this.statusElement.setAttribute('role', 'status'),
           (this.statusElement.className = 'filament-record-switcher__status'),
           this.$el.append(this.statusElement))
@@ -4433,14 +4435,14 @@ function Ei({
           ((this.suppressRefresh = !0), this.select.showDropdown()))
     },
     async getChoices({ search: d }) {
-      let p = await i(d)
+      let g = await i(d)
       this.pinnable = new Map(
-        p.map((C) => [
+        g.map((C) => [
           String(C.recordKey),
           { label: C.label, pinned: C.pinned === !0 },
         ]),
       )
-      let g = p.map((C) => ({
+      let p = g.map((C) => ({
           ...C,
           value: C.recordKey,
           label: [
@@ -4450,19 +4452,19 @@ function Ei({
           ].filter(Boolean).join(`
 `),
         })),
-        S = {}
+        w = {}
       return (
-        g.forEach((C) => {
+        p.forEach((C) => {
           C.group &&
-            ((S[C.group] ??= {
+            ((w[C.group] ??= {
               label: C.group,
               id: C.group,
               disabled: !1,
               choices: [],
             }),
-            S[C.group].choices.push(C))
+            w[C.group].choices.push(C))
         }),
-        Object.keys(S).length === 0 ? g : Object.values(S)
+        Object.keys(w).length === 0 ? p : Object.values(w)
       )
     },
     refreshPlaceholder() {
