@@ -24,7 +24,9 @@ use Capell\RecordSwitcher\Tests\Fixtures\RecordSwitcherScopedResource;
 use Capell\RecordSwitcher\Tests\Fixtures\RecordSwitcherTestRecord;
 use Capell\RecordSwitcher\Tests\Fixtures\RecordSwitcherTestRecordResource;
 use Capell\RecordSwitcher\Tests\Fixtures\RecordSwitcherUnavailableResource;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Livewire\Features\SupportLockedProperties\CannotUpdateLockedPropertyException;
 use Livewire\Livewire;
 
@@ -341,6 +343,27 @@ it('finds a Page by its public path without matching its name', function (): voi
     expect($options)->toHaveCount(1)
         ->and($options[0]['label'])->toBe('Contact')
         ->and($options[0]['path'])->toBe('https://switcher.test/help/get-in-touch');
+});
+
+/** Bug caught: on a site with many pages, typing the exact name of a late page said there was no such page. */
+it('finds a page by its name or address however many pages come before it', function (): void {
+    $type = Blueprint::factory()->page()->default()->create();
+    $site = Site::factory()->withTranslations(siteDomainData: ['domain' => 'switcher.test', 'scheme' => 'https', 'path' => null])->create();
+    $current = Page::factory()->site($site)->type($type)->create(['name' => 'Current']);
+    $target = Page::factory()->site($site)->type($type)->create(['name' => 'Zebra crossing']);
+    PageUrl::factory()->page($target)->site($site)->create(['url' => '/roads/striped']);
+    $filler = Arr::except($current->fresh()?->getAttributes() ?? [], ['id']);
+    $rows = array_map(static fn (int $number): array => [...$filler, 'uuid' => (string) Str::uuid(), 'name' => 'Article ' . $number], range(1, 520));
+
+    foreach (array_chunk($rows, 40) as $chunk) {
+        DB::table($current->getTable())->insert($chunk);
+    }
+
+    $byName = BuildRecordSwitcherOptionsAction::run(PageResource::class, (string) $current->getRouteKey(), search: 'zebra');
+    $byAddress = BuildRecordSwitcherOptionsAction::run(PageResource::class, (string) $current->getRouteKey(), search: '/roads/striped');
+
+    expect(array_column($byName, 'label'))->toBe(['Zebra crossing'])
+        ->and(array_column($byAddress, 'label'))->toBe(['Zebra crossing']);
 });
 
 it('includes an explicitly created system page among the site record options', function (): void {

@@ -40,6 +40,7 @@ This extension works without configuration. There is nothing to set after instal
 - Record Switcher admin heading suggestions (admin).
 - Record Switcher empty search state (admin).
 - Record Switcher cross-site page suggestions (admin).
+- Close-up of the page switcher (admin).
 
 ## Install Impact
 

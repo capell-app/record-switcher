@@ -94,39 +94,95 @@ final class BuildRecordSwitcherOptionsAction
             $this->applyAttributeConstraints($query, $resourceClass, $search);
         }
 
-        $items = [];
+        $limit = max(1, min(50, $limitResults));
 
-        // Apply the result limit after policy checks so denied records cannot hide alternatives.
+        try {
+            [$items, $allRead] = $this->permittedItems($query, $resourceClass, $current, $search, $limit);
+
+            // Parent names and full addresses can only be compared after reading a page. On a large site that stops
+            // before the last page, so ask the database for the pages whose own name or address was typed.
+            if (! $allRead && $search !== '' && $current instanceof Page && count($items) < $limit) {
+                $this->applyPageNameOrPathConstraints($query, $search, array_column($items, 'recordKey'));
+                [$more] = $this->permittedItems($query, $resourceClass, $current, $search, $limit - count($items));
+                $items = $this->inGroupOrder([...$items, ...$more]);
+            }
+        } catch (RouteNotFoundException) {
+            return [];
+        }
+
+        return [...$highlighted, ...$items];
+    }
+
+    /**
+     * The first matching records the user may edit, and whether every candidate was read.
+     *
+     * @param  Builder<Model>  $query
+     * @param  class-string<resource>  $resourceClass
+     * @return array{list<array{value: string, label: string, group?: string, site: ?string, ancestors: list<string>, path: ?string, recordKey: string}>, bool}
+     */
+    private function permittedItems(Builder $query, string $resourceClass, Model $current, string $search, int $limit): array
+    {
+        $items = [];
         $candidates = 0;
 
-        foreach ($query->lazy(100) as $model) {
+        // Apply the result limit after policy checks so denied records cannot hide alternatives.
+        // A copy, because reading in parts leaves its place on the query and the caller may ask it again.
+        foreach ((clone $query)->lazy(100) as $model) {
             // The edit policy cannot run in SQL, so the candidates it reads are capped.
             if (++$candidates > self::MAX_POLICY_CANDIDATES) {
-                break;
+                return [$items, false];
             }
 
             if (! $resourceClass::canEdit($model)) {
                 continue;
             }
 
-            try {
-                $option = $this->item($model, $resourceClass, $current);
+            $option = $this->item($model, $resourceClass, $current);
 
-                if ($model instanceof Page && ! $option->matches($search)) {
-                    continue;
-                }
-
-                $items[] = $option->toArray();
-            } catch (RouteNotFoundException) {
-                return [];
+            if ($model instanceof Page && ! $option->matches($search)) {
+                continue;
             }
 
-            if (count($items) >= max(1, min(50, $limitResults))) {
+            $items[] = $option->toArray();
+
+            if (count($items) >= $limit) {
                 break;
             }
         }
 
-        return [...$highlighted, ...$items];
+        return [$items, true];
+    }
+
+    /**
+     * @param  Builder<Model>  $query
+     * @param  list<string>  $foundKeys
+     */
+    private function applyPageNameOrPathConstraints(Builder $query, string $search, array $foundKeys): void
+    {
+        $query->whereNotIn($query->getModel()->qualifyColumn($query->getModel()->getRouteKeyName()), $foundKeys);
+
+        foreach (explode(' ', $search) as $searchWord) {
+            $query->where(fn (Builder $query): Builder => $query
+                ->whereLike($query->getModel()->qualifyColumn('name'), sprintf('%%%s%%', $searchWord))
+                ->orWhereHas('pageUrl', fn (BuilderContract $pageUrl): BuilderContract => $pageUrl->whereLike('url', sprintf('%%%s%%', $searchWord))));
+        }
+    }
+
+    /**
+     * @param  list<array{value: string, label: string, group?: string, site: ?string, ancestors: list<string>, path: ?string, recordKey: string}>  $items
+     * @return list<array{value: string, label: string, group?: string, site: ?string, ancestors: list<string>, path: ?string, recordKey: string}>
+     */
+    private function inGroupOrder(array $items): array
+    {
+        $groups = [
+            __('capell-record-switcher::switcher.related'),
+            __('capell-record-switcher::switcher.this_site'),
+            __('capell-record-switcher::switcher.other_sites'),
+        ];
+
+        usort($items, static fn (array $first, array $second): int => array_search($first['group'] ?? null, $groups, true) <=> array_search($second['group'] ?? null, $groups, true));
+
+        return $items;
     }
 
     /**
